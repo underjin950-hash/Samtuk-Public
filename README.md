@@ -6,29 +6,61 @@
 
 - **Asking Price**: **$2,900 USD (Negotiable)**
 - **Stage**: Pre-launch, real-device validated (**0 public users · $0 revenue · $0 monthly server overhead**)
-- **Repository Scope**: Public product overview, verified performance highlights, UI screenshots, and 18-second real-device demo video only. **No source code, installable binaries (APK/DMG), handover archives, internal protocol specifications, or open-source license are published in this repository.**
+- **Repository Scope**: Public product overview, verified performance highlights, real-installation UI screenshots, and 85-second 1080p live side-by-side demo video only. **No source code, installable binaries (APK/DMG), handover archives, internal protocol specifications, or open-source license are published in this repository.**
 
 ---
 
-## Interface Preview (Light & Dark Mode)
+## Live 1080p Functional Demo Video (85s · Side-by-Side Real Hardware)
 
-Unified achromatic + single-blue native design across both platforms (Apple Silicon macOS native sidebar app & Android One UI–style grouped interface, responsive for standard phones and foldables):
+Watch the full **85-second 1080p real-device demonstration** recorded live between **Apple Silicon macOS** and **Samsung Galaxy `SM-F971N` (Android 17)** over local Wi-Fi — with English subtitles, click/touch indicators, and zero simulated data:
 
-| macOS — Home (Light) | macOS — Home (Dark) |
+[![Watch Samtuk 1080p Live Demo](screenshots/00_demo_poster.png)](media/samtuk_demo_1080p.mp4)
+
+- **Direct Video File**: [`media/samtuk_demo_1080p.mp4`](media/samtuk_demo_1080p.mp4) *(1920×1080 · 30 fps · H.264 MP4)*
+- **What Is Demonstrated Live**:
+  - `0:00 – 0:05` — Product overview
+  - `0:05 – 0:15` — Live QR code pairing, mutual 6-digit verification & automatic encrypted connection
+  - `0:15 – 0:30` — Bidirectional text clipboard copy & paste (Galaxy → Mac and Mac → Galaxy)
+  - `0:30 – 0:45` — Bidirectional original-quality image & file transfer via Drop Zone
+  - `0:45 – 0:55` — Android background automatic clipboard sync (no manual send required)
+  - `0:55 – 1:10` — Multi-device management, send-target selection & live Notification Sync
+  - `1:10 – 1:25` — Unified native macOS & Android One UI, live Light/Dark mode toggle & key strengths
+
+---
+
+## Real-Installation UI Screenshots (English · Light & Dark Mode)
+
+All screenshots below are captured directly from the latest installed **Apple Silicon macOS (`v1.0.0-rc2`)** and **Samsung Galaxy `SM-F971N` (Android 17, `v1.0.0-rc2`)** builds connected live over local Wi-Fi — zero mockups, zero fake accounts or dummy connection states.
+
+### Apple Silicon macOS — Control Center (Light & Dark)
+
+| Home (Light · Connected) | Home (Dark · Connected) |
 |---|---|
 | ![macOS Home Light](screenshots/01_macos_home_light_en.png) | ![macOS Home Dark](screenshots/02_macos_home_dark_en.png) |
 
-| macOS — Settings (Dark) | Android — Home (Light) | Android — Home (Dark) | Android — Settings (Light) |
+| Devices Management (Light) | Files, Drop Zone & Drive (Light) |
+|---|---|
+| ![macOS Devices Light](screenshots/03_macos_devices_light_en.png) | ![macOS Transfer Light](screenshots/04_macos_transfer_light_en.png) |
+
+| Settings (Light) | Settings (Dark) |
+|---|---|
+| ![macOS Settings Light](screenshots/05_macos_settings_light_en.png) | ![macOS Settings Dark](screenshots/06_macos_settings_dark_en.png) |
+
+### Apple Silicon macOS — Native Receiver UI (Menu Bar · Drop Zone · Notifications)
+
+| Menu Bar Receiver UI | Drop Zone Receiver (Live Received Files) | Notification Sync Center Receiver |
+|---|---|---|
+| ![macOS Menu Bar Receiver](screenshots/07_macos_receiver_menubar_light_en.png) | ![macOS Drop Zone Receiver](screenshots/08_macos_receiver_dropzone_light_en.png) | ![macOS Notifications Receiver](screenshots/09_macos_receiver_notices_light_en.png) |
+
+### Android (`SM-F971N` · Android 17) — One UI–Style Native Interface (Light & Dark)
+
+| Home (Light) | Home (Dark) | Transfer | Live Drop Zone |
 |---|---|---|---|
-| ![macOS Settings Dark](screenshots/03_macos_settings_dark_en.png) | ![Android Home Light](screenshots/06_android_home_light_en.png) | ![Android Home Dark](screenshots/08_android_home_dark_en.png) | ![Android Settings Light](screenshots/07_android_settings_light_en.png) |
+| ![Android Home Light](screenshots/11_android_home_light_en.png) | ![Android Home Dark](screenshots/12_android_home_dark_en.png) | ![Android Transfer Light](screenshots/13_android_transfer_light_en.png) | ![Android Drop Zone Light](screenshots/14_android_dropzone_light_en.png) |
 
-Additional localized UI previews (Korean & Japanese):
-- macOS: [Korean Home](screenshots/04_macos_home_light_ko.png) · [Japanese Home](screenshots/05_macos_home_light_ja.png)
-- Android: [Korean Home](screenshots/10_android_home_light_ko.png) · [Korean Settings (Dark)](screenshots/09_android_settings_dark_ko.png) · [Japanese Home](screenshots/11_android_home_light_ja.png) · [Sync & Multi-Device](screenshots/12_android_sync_light_en.png)
-
-### 18-Second Real-Device Demo Video
-- Watch or download the unedited 18-second real-device demonstration recorded on **Samsung Galaxy `SM-F971N` (Android 17)**:  
-  [`media/samtuk_demo_new_ui.mp4`](media/samtuk_demo_new_ui.mp4) *(Light/Dark theme switching, 4-tab One UI navigation, and live KO/EN language switching)*
+| Devices & Auto-Sync | Settings (Light) | Settings (Dark) |
+|---|---|---|
+| ![Android Devices & Sync](screenshots/15_android_devices_sync_light_en.png) | ![Android Settings Light](screenshots/16_android_settings_light_en.png) | ![Android Settings Dark](screenshots/17_android_settings_dark_en.png) |
 
 ---
 

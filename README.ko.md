@@ -6,29 +6,61 @@
 
 - **매각 희망가**: **$2,900 USD (협상 가능)**
 - **현재 단계**: 출시 전(Pre-launch) 실기기 검증 완료 (**실사용자 0명 · 매출 $0 · 고정 서버비 $0**)
-- **공개 저장소 범위**: 본 저장소는 매각 홍보용 제품 소개, 검증된 성능 수치, 최신 UI 스크린샷 및 18초 시연 영상만 공개합니다. **전체 소스코드, 설치 파일(APK·DMG), 인계 ZIP, 암호화·통신 프로토콜 상세 구현, 내부 권리 검증 보고서 및 오픈소스 라이선스는 공개하지 않습니다.**
+- **공개 저장소 범위**: 본 저장소는 매각 홍보용 제품 소개, 검증된 성능 수치, 실제 설치본 UI 스크린샷 및 85초 1080p 실기기 기능 시연 영상만 공개합니다. **전체 소스코드, 설치 파일(APK·DMG), 인계 ZIP, 암호화·통신 프로토콜 상세 구현, 내부 권리 검증 보고서 및 오픈소스 라이선스는 공개하지 않습니다.**
 
 ---
 
-## 최신 UI 미리보기 (라이트 · 다크 모드)
+## 1080p 실제 기능 작동 시연 영상 (85초 · Mac ↔ Galaxy 동시 촬영)
 
-기존 Concept D를 폐기하고 **무채색 중심 + 단일 블루 포인트** 네이티브 디자인을 적용했습니다(macOS 네이티브 사이드바 UI · Android One UI 그룹형 목록 및 간결한 홈 화면, 일반 스마트폰·폴더블 대응):
+**Apple Silicon macOS**와 **Samsung Galaxy `SM-F971N` (Android 17)** 실제 설치본을 나란히 배치하여 촬영한 **85초 1080p 실제 기능 시연 영상**입니다(영문 자막, 클릭·터치 표시, 테스트 더미 데이터만 사용):
 
-| macOS — 홈 (라이트) | macOS — 홈 (다크) |
+[![삼뚝 1080p 실제 기능 시연 영상 보기](screenshots/00_demo_poster.png)](media/samtuk_demo_1080p.mp4)
+
+- **시연 영상 파일**: [`media/samtuk_demo_1080p.mp4`](media/samtuk_demo_1080p.mp4) *(1920×1080 · 30 fps · H.264 MP4)*
+- **구간별 실제 시연 내용**:
+  - `0:00 – 0:05` — Samtuk 제품 소개
+  - `0:05 – 0:15` — QR 코드 페어링, 양쪽 기기 6자리 확인 코드 승인 및 암호화 연결 완료
+  - `0:15 – 0:30` — Galaxy 복사 → Mac 붙여넣기 및 Mac 복사 → Galaxy 붙여넣기 양방향 클립보드
+  - `0:30 – 0:45` — 드롭존(Drop Zone)을 통한 원본 이미지 및 파일 양방향 전송
+  - `0:45 – 0:55` — Android 백그라운드 자동 클립보드 동기화 (수동 전송 버튼 없이 즉시 Mac 붙여넣기)
+  - `0:55 – 1:10` — 다중 기기 관리, 전송 대상 선택 및 실시간 알림 연동(Notification Sync)
+  - `1:10 – 1:25` — 신규 네이티브 UI, 라이트·다크 모드 즉시 전환 및 주요 제품 강점
+
+---
+
+## 실제 설치본 UI 스크린샷 (영문 · 라이트/다크 모드 · Mac 수신기 UI 포함)
+
+아래 모든 스크린샷은 최신 패치가 적용된 **Apple Silicon macOS (`v1.0.0-rc2`)** 및 **Samsung Galaxy `SM-F971N` (Android 17, `v1.0.0-rc2`)** 실제 연결 환경에서 직접 촬영했습니다. 디자인 시안이나 가짜 데이터를 사용하지 않았습니다.
+
+### Apple Silicon macOS — 제어 센터 (라이트 · 다크 모드)
+
+| 홈 (라이트 · 연결됨) | 홈 (다크 · 연결됨) |
 |---|---|
 | ![macOS Home Light](screenshots/01_macos_home_light_en.png) | ![macOS Home Dark](screenshots/02_macos_home_dark_en.png) |
 
-| macOS — 설정 (다크) | Android — 홈 (라이트) | Android — 홈 (다크) | Android — 설정 (라이트) |
+| 기기 관리 (라이트) | 파일 전송 · 드롭존 · 드라이브 (라이트) |
+|---|---|
+| ![macOS Devices Light](screenshots/03_macos_devices_light_en.png) | ![macOS Transfer Light](screenshots/04_macos_transfer_light_en.png) |
+
+| 설정 (라이트) | 설정 (다크) |
+|---|---|
+| ![macOS Settings Light](screenshots/05_macos_settings_light_en.png) | ![macOS Settings Dark](screenshots/06_macos_settings_dark_en.png) |
+
+### Apple Silicon macOS — 수신기 UI (메뉴 막대 · 드롭존 · 알림 연동 센터)
+
+| 메뉴 막대 수신기 UI | 드롭존 수신기 (실제 수신 파일) | 알림 연동 수신기 센터 |
+|---|---|---|
+| ![macOS Menu Bar Receiver](screenshots/07_macos_receiver_menubar_light_en.png) | ![macOS Drop Zone Receiver](screenshots/08_macos_receiver_dropzone_light_en.png) | ![macOS Notifications Receiver](screenshots/09_macos_receiver_notices_light_en.png) |
+
+### Android (`SM-F971N` · Android 17) — One UI 스타일 네이티브 화면 (라이트 · 다크)
+
+| 홈 (라이트) | 홈 (다크) | 전송 | 드롭존 (실시간 연결) |
 |---|---|---|---|
-| ![macOS Settings Dark](screenshots/03_macos_settings_dark_en.png) | ![Android Home Light](screenshots/06_android_home_light_en.png) | ![Android Home Dark](screenshots/08_android_home_dark_en.png) | ![Android Settings Light](screenshots/07_android_settings_light_en.png) |
+| ![Android Home Light](screenshots/11_android_home_light_en.png) | ![Android Home Dark](screenshots/12_android_home_dark_en.png) | ![Android Transfer Light](screenshots/13_android_transfer_light_en.png) | ![Android Drop Zone Light](screenshots/14_android_dropzone_light_en.png) |
 
-한국어 · 일본어 실화면:
-- macOS: [한국어 홈](screenshots/04_macos_home_light_ko.png) · [일본어 홈](screenshots/05_macos_home_light_ja.png)
-- Android: [한국어 홈](screenshots/10_android_home_light_ko.png) · [한국어 설정 (다크)](screenshots/09_android_settings_dark_ko.png) · [일본어 홈](screenshots/11_android_home_light_ja.png) · [동기화·다중 기기](screenshots/12_android_sync_light_en.png)
-
-### 18초 실기기 시연 영상
-- **Samsung Galaxy `SM-F971N` (Android 17)** 실기기에서 촬영한 무편집 18초 UI 작동 영상:  
-  [`media/samtuk_demo_new_ui.mp4`](media/samtuk_demo_new_ui.mp4) *(라이트·다크 모드 즉시 전환, 4개 탭 구성, 한·영 언어 즉시 전환)*
+| 기기 관리 · 자동 동기화 | 설정 (라이트) | 설정 (다크) |
+|---|---|---|
+| ![Android Devices & Sync](screenshots/15_android_devices_sync_light_en.png) | ![Android Settings Light](screenshots/16_android_settings_light_en.png) | ![Android Settings Dark](screenshots/17_android_settings_dark_en.png) |
 
 ---
 
