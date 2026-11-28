@@ -97,7 +97,7 @@ Internal real-device measurements recorded between **Samsung Galaxy `SM-F971N` (
 
 ---
 
-## Acquisition Terms & Inquiry
+## Acquisition & Contact
 
 Samtuk is offered as a **one-time full product, technology, and clean source-code asset sale** on a transparent **AS-IS** basis:
 
@@ -108,7 +108,7 @@ Samtuk is offered as a **one-time full product, technology, and clean source-cod
   - Pre-launch technical asset: **0 active users, $0 revenue, 0 owned registered patents/trademarks**.
   - Buyer provisions their own Apple Developer ID (+ notarization), Google Play Console account/package IDs, and production license/update signing keys.
   - Sold AS-IS with transparent provenance disclosures (including AI-assisted development and clean-room scope, no formal attorney FTO opinion, and seller's retained perpetual non-commercial personal-use right without commercial competition).
-- **How to Inquire**: Open a GitHub Issue on this repository or reach out through the associated sales listing to request private evaluation access or discuss acquisition terms.
+- **Full IP Acquisition / Commercial Inquiries:** underjin950@gmail.com (Escrow.com supported)
 
 ---
 
