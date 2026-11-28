@@ -24,25 +24,29 @@
 |---|---|
 | ![macOS Devices Light](screenshots/03_macos_devices_light_en.png) | ![macOS Transfer Light](screenshots/04_macos_transfer_light_en.png) |
 
-| 설정 (라이트) | 설정 (다크) |
-|---|---|
-| ![macOS Settings Light](screenshots/05_macos_settings_light_en.png) | ![macOS Settings Dark](screenshots/06_macos_settings_dark_en.png) |
+| 설정 (라이트) | 설정 (다크) | 페이지별 상황형 도움말 팝오버 |
+|---|---|---|
+| ![macOS Settings Light](screenshots/05_macos_settings_light_en.png) | ![macOS Settings Dark](screenshots/06_macos_settings_dark_en.png) | ![macOS Contextual Help Popover](screenshots/10_macos_help_popover_light_en.png) |
 
 ### Apple Silicon macOS — 수신기 UI (메뉴 막대 · 드롭존 · 알림 연동 센터)
 
-| 메뉴 막대 수신기 UI | 드롭존 수신기 (실제 수신 파일) | 알림 연동 수신기 센터 |
+| 메뉴 막대 수신기 UI | 드롭존 수신기 | 알림 연동 수신기 센터 |
 |---|---|---|
 | ![macOS Menu Bar Receiver](screenshots/07_macos_receiver_menubar_light_en.png) | ![macOS Drop Zone Receiver](screenshots/08_macos_receiver_dropzone_light_en.png) | ![macOS Notifications Receiver](screenshots/09_macos_receiver_notices_light_en.png) |
 
-### Android (`SM-F971N` · Android 17) — One UI 스타일 네이티브 화면 (라이트 · 다크)
+### Android (`SM-F971N` · Android 17) — One UI 스타일 네이티브 화면 (라이트 · 다크 · 폴더블)
 
-| 홈 (라이트) | 홈 (다크) | 전송 | 드롭존 (실시간 연결) |
+| 홈 (라이트 · 스마트폰 기준 허브) | 홈 (다크 · 스마트폰 기준 허브) | 전송 | 드롭존 |
 |---|---|---|---|
 | ![Android Home Light](screenshots/11_android_home_light_en.png) | ![Android Home Dark](screenshots/12_android_home_dark_en.png) | ![Android Transfer Light](screenshots/13_android_transfer_light_en.png) | ![Android Drop Zone Light](screenshots/14_android_dropzone_light_en.png) |
 
-| 기기 관리 · 자동 동기화 | 설정 (라이트) | 설정 (다크) |
-|---|---|---|
-| ![Android Devices & Sync](screenshots/15_android_devices_sync_light_en.png) | ![Android Settings Light](screenshots/16_android_settings_light_en.png) | ![Android Settings Dark](screenshots/17_android_settings_dark_en.png) |
+| 기기 관리 · 자동 동기화 | 설정 (라이트) | 설정 (다크) | 하단 상황형 도움말 패널 |
+|---|---|---|---|
+| ![Android Devices & Sync](screenshots/15_android_devices_sync_light_en.png) | ![Android Settings Light](screenshots/16_android_settings_light_en.png) | ![Android Settings Dark](screenshots/17_android_settings_dark_en.png) | ![Android Contextual Help Panel](screenshots/18_android_help_sheet_light_en.png) |
+
+| 폴더블 와이드 화면 (4열 주요 기능 레이아웃) |
+|---|
+| ![Android Foldable Wide](screenshots/19_android_foldable_wide_en.png) |
 
 ---
 

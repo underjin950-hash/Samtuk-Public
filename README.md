@@ -24,25 +24,29 @@ All screenshots below are captured directly from the latest installed **Apple Si
 |---|---|
 | ![macOS Devices Light](screenshots/03_macos_devices_light_en.png) | ![macOS Transfer Light](screenshots/04_macos_transfer_light_en.png) |
 
-| Settings (Light) | Settings (Dark) |
-|---|---|
-| ![macOS Settings Light](screenshots/05_macos_settings_light_en.png) | ![macOS Settings Dark](screenshots/06_macos_settings_dark_en.png) |
+| Settings (Light) | Settings (Dark) | Contextual Help Popover |
+|---|---|---|
+| ![macOS Settings Light](screenshots/05_macos_settings_light_en.png) | ![macOS Settings Dark](screenshots/06_macos_settings_dark_en.png) | ![macOS Contextual Help Popover](screenshots/10_macos_help_popover_light_en.png) |
 
 ### Apple Silicon macOS — Native Receiver UI (Menu Bar · Drop Zone · Notifications)
 
-| Menu Bar Receiver UI | Drop Zone Receiver (Live Received Files) | Notification Sync Center Receiver |
+| Menu Bar Receiver UI | Drop Zone Receiver | Notification Sync Center Receiver |
 |---|---|---|
 | ![macOS Menu Bar Receiver](screenshots/07_macos_receiver_menubar_light_en.png) | ![macOS Drop Zone Receiver](screenshots/08_macos_receiver_dropzone_light_en.png) | ![macOS Notifications Receiver](screenshots/09_macos_receiver_notices_light_en.png) |
 
-### Android (`SM-F971N` · Android 17) — One UI–Style Native Interface (Light & Dark)
+### Android (`SM-F971N` · Android 17) — One UI–Style Native Interface (Light, Dark & Foldable)
 
-| Home (Light) | Home (Dark) | Transfer | Live Drop Zone |
+| Home (Light · Phone Hub) | Home (Dark · Phone Hub) | Transfer | Drop Zone |
 |---|---|---|---|
 | ![Android Home Light](screenshots/11_android_home_light_en.png) | ![Android Home Dark](screenshots/12_android_home_dark_en.png) | ![Android Transfer Light](screenshots/13_android_transfer_light_en.png) | ![Android Drop Zone Light](screenshots/14_android_dropzone_light_en.png) |
 
-| Devices & Auto-Sync | Settings (Light) | Settings (Dark) |
-|---|---|---|
-| ![Android Devices & Sync](screenshots/15_android_devices_sync_light_en.png) | ![Android Settings Light](screenshots/16_android_settings_light_en.png) | ![Android Settings Dark](screenshots/17_android_settings_dark_en.png) |
+| Devices & Auto-Sync | Settings (Light) | Settings (Dark) | Contextual Help Panel |
+|---|---|---|---|
+| ![Android Devices & Sync](screenshots/15_android_devices_sync_light_en.png) | ![Android Settings Light](screenshots/16_android_settings_light_en.png) | ![Android Settings Dark](screenshots/17_android_settings_dark_en.png) | ![Android Contextual Help Panel](screenshots/18_android_help_sheet_light_en.png) |
+
+| Foldable Wide Layout (4-Column Core Functions) |
+|---|
+| ![Android Foldable Wide](screenshots/19_android_foldable_wide_en.png) |
 
 ---
 
