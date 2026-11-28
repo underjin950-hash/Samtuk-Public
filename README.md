@@ -6,25 +6,7 @@
 
 - **Asking Price**: **$2,900 USD (Negotiable)**
 - **Stage**: Pre-launch, real-device validated (**0 public users · $0 revenue · $0 monthly server overhead**)
-- **Repository Scope**: Public product overview, verified performance highlights, real-installation UI screenshots, and 85-second 1080p live side-by-side demo video only. **No source code, installable binaries (APK/DMG), handover archives, internal protocol specifications, or open-source license are published in this repository.**
-
----
-
-## Live 1080p Functional Demo Video (85s · Side-by-Side Real Hardware)
-
-Watch the full **85-second 1080p real-device demonstration** recorded live between **Apple Silicon macOS** and **Samsung Galaxy `SM-F971N` (Android 17)** over local Wi-Fi — with English subtitles, click/touch indicators, and zero simulated data:
-
-[![Watch Samtuk 1080p Live Demo](screenshots/00_demo_poster.png)](media/samtuk_demo_1080p.mp4)
-
-- **Direct Video File**: [`media/samtuk_demo_1080p.mp4`](media/samtuk_demo_1080p.mp4) *(1920×1080 · 30 fps · H.264 MP4)*
-- **What Is Demonstrated Live**:
-  - `0:00 – 0:05` — Product overview
-  - `0:05 – 0:15` — Live QR code pairing, mutual 6-digit verification & automatic encrypted connection
-  - `0:15 – 0:30` — Bidirectional text clipboard copy & paste (Galaxy → Mac and Mac → Galaxy)
-  - `0:30 – 0:45` — Bidirectional original-quality image & file transfer via Drop Zone
-  - `0:45 – 0:55` — Android background automatic clipboard sync (no manual send required)
-  - `0:55 – 1:10` — Multi-device management, send-target selection & live Notification Sync
-  - `1:10 – 1:25` — Unified native macOS & Android One UI, live Light/Dark mode toggle & key strengths
+- **Repository Scope**: Public product overview, verified performance highlights, real-installation UI screenshots only. **No source code, installable binaries (APK/DMG), handover archives, internal protocol specifications, or open-source license are published in this repository.**
 
 ---
 
