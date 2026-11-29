@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samtuk — Interactive Browser Demo (macOS &amp; Android Local LAN E2EE)</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #131922;
+      --panel-elev: #19212c;
+      --panel-inset: #0e131b;
+      --border: #283241;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text: #f0f6fc;
+      --text-muted: #8b949e;
+      --blue: #2f81f7;
+      --blue-strong: #1f6feb;
+      --blue-soft: rgba(47, 129, 247, 0.16);
+      --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14);
+      --amber: #d29922;
+      --amber-soft: rgba(210, 153, 34, 0.16);
+      --red: #f85149;
+      --red-soft: rgba(248, 81, 73, 0.14);
+      --radius: 14px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top center, rgba(47, 129, 247, 0.08), transparent 55%), var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* Top Simulation Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 15, 20, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue-strong), #58a6ff);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(47, 129, 247, 0.35);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .env-pill {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #79c0ff;
+      border: 1px solid rgba(88, 166, 255, 0.28);
+      font-weight: 600;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .license-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .license-toggle:hover {
+      border-color: var(--blue);
+      background: var(--panel-elev);
+    }
+
+    .license-toggle:active { transform: scale(0.98); }
+
+    .license-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+
+    .license-toggle.active .license-dot {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .license-chip {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      color: #e3b341;
+    }
+
+    .license-toggle.active .license-chip {
+      background: var(--green-soft);
+      color: #56d364;
+    }
+
+    .back-link {
+      font-size: 0.84rem;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .back-link:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    /* License & Protocol Status Strip */
+    .workspace {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+    }
+
+    .telemetry-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      font-size: 0.83rem;
+    }
+
+    .telemetry-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(63, 185, 80, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
+    }
+
+    .mono-tag {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--panel-inset);
+      border: 1px solid var(--border);
+      color: #a5d6ff;
+    }
+
+    .telemetry-packet {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .telemetry-packet.flash {
+      color: #56d364;
+    }
+
+    /* Main Split Stage */
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) auto minmax(320px, 400px);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1040px) {
+      .stage {
+        grid-template-columns: 1fr;
+      }
+      .lan-bridge {
+        flex-direction: row !important;
+        padding: 10px 16px !important;
+        justify-content: space-between !important;
+      }
+      .bridge-line {
+        width: 48px !important;
+        height: 2px !important;
+      }
+    }
+
+    /* LAN Bridge Column */
+    .lan-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 6px;
+      min-width: 82px;
+    }
+
+    .bridge-badge {
+      writing-mode: horizontal-tb;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      line-height: 1.35;
+      transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+    .bridge-badge.sending {
+      border-color: var(--blue);
+      color: #79c0ff;
+      box-shadow: 0 0 18px rgba(47, 129, 247, 0.28);
+    }
+
+    .bridge-line {
+      width: 2px;
+      height: 52px;
+      background: linear-gradient(to bottom, transparent, var(--border), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bridge-arrow {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue);
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* macOS Window Frame */
+    .mac-window {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+      min-height: 670px;
+    }
+
+    .mac-titlebar {
+      height: 40px;
+      background: #171e29;
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .mac-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mac-body {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+
+    @media (max-width: 700px) {
+      .mac-body {
+        grid-template-columns: 1fr;
+      }
+      .mac-sidebar {
+        border-right: none !important;
+        border-bottom: 1px solid var(--border);
+        flex-direction: row !important;
+        overflow-x: auto;
+      }
+    }
+
+    .mac-sidebar {
+      background: #11161f;
+      border-right: 1px solid var(--border);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mac-app-id {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 8px 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--blue-soft);
+      color: #79c0ff;
+      border-color: rgba(47, 129, 247, 0.35);
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--panel-inset);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .mac-content {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    /* Mac Header Banner inside content */
+    .hub-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--panel-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .hub-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge-trial { background: var(--amber-soft); color: #e3b341; }
+    .badge-active { background: var(--green-soft); color: #56d364; }
+    .badge-e2ee {
+      background: var(--blue-soft);
+      color: #79c0ff;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+    }
+    .badge-warn {
+      background: var(--red-soft);
+      color: #ff7b72;
+      font-size: 0.7rem;
+    }
+
+    .pane { display: none; flex-direction: column; gap: 14px; flex: 1; }
+    .pane.active { display: flex; }
+
+    .pane-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+    .pane-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .card {
+      background: var(--panel-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 170px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-inset);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--blue); }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #212a36;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: #58a6ff;
+      background: #273242;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--blue-strong);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #2b77e5;
+    }
+
+    .btn-success {
+      background: #238636;
+      border-color: #2ea043;
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) { background: #2ea043; }
+
+    .btn-danger {
+      background: rgba(248, 81, 73, 0.16);
+      border-color: rgba(248, 81, 73, 0.45);
+      color: #ff7b72;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.77rem;
+      border-radius: 7px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-inset);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .chip-btn:hover { color: var(--text); border-color: var(--blue); }
+
+    /* History List */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      background: var(--panel-inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .history-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .history-text {
+      font-size: 0.86rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Drop Zone */
+    .drop-area {
+      border: 1.5px dashed #3b4b61;
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      background: rgba(14, 19, 27, 0.75);
+      transition: border-color 0.15s, background 0.15s;
+      cursor: default;
+    }
+
+    .drop-area.drag-over {
+      border-color: var(--blue);
+      background: rgba(47, 129, 247, 0.12);
+    }
+
+    .drop-area strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+    .drop-area span {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .sample-files {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 8px;
+    }
+
+    .sample-file {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-inset);
+      color: var(--text);
+      text-align: left;
+      cursor: grab;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sample-file:hover { border-color: var(--blue); background: #141c27; }
+    .sample-file:active { cursor: grabbing; }
+    .sample-file .fname { font-size: 0.81rem; font-weight: 600; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sample-file .fmeta { font-size: 0.72rem; color: var(--text-muted); font-family: var(--mono); }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--panel-inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: #232d3b;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-strong), #58a6ff);
+      transition: width 0.14s linear;
+    }
+
+    .progress-fill.paused {
+      background: linear-gradient(90deg, #9e6a03, var(--amber));
+    }
+
+    .progress-fill.done {
+      background: linear-gradient(90deg, #238636, var(--green));
+    }
+
+    /* Camera Preview */
+    .preview-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel-inset);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .preview-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    /* Android Phone Mockup */
+    .phone-frame {
+      background: #070a0e;
+      border: 2px solid #2d3746;
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      min-height: 670px;
+    }
+
+    .phone-screen {
+      background: #12171f;
+      border-radius: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .phone-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px 4px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    .phone-header {
+      padding: 8px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phone-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 12px 6px;
+    }
+
+    .ptab {
+      padding: 7px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #171e28;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ptab.active {
+      background: var(--blue-soft);
+      color: #79c0ff;
+      border-color: rgba(47, 129, 247, 0.4);
+    }
+
+    .phone-content {
+      padding: 10px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .phone-card {
+      background: #18202b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phone-toast {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(34, 42, 54, 0.96);
+      border: 1px solid rgba(121, 192, 255, 0.35);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+      z-index: 20;
+    }
+    .phone-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Android Camera Request Overlay */
+    .phone-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 18, 0.94);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px;
+      gap: 12px;
+      z-index: 15;
+    }
+    .phone-modal.open { display: flex; }
+
+    .modal-sheet {
+      background: #1a222e;
+      border: 1px solid var(--blue);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .demo-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark">S</span>
+        <span class="brand-title">Samtuk Interactive Browser Demo</span>
+        <span class="env-pill">Zero-Server LAN Simulator &middot; No Install Required</span>
+      </div>
+      <div class="topbar-controls">
+        <button id="licenseToggleBtn" class="license-toggle" type="button" title="Toggle Offline ECDSA P-256 License Status">
+          <span class="license-dot"></span>
+          <span>Offline ECDSA P-256 License:</span>
+          <span id="licenseChip" class="license-chip">7-Day Trial</span>
+        </button>
+        <a class="back-link" href="index.html">&larr; Product Overview</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="telemetry-strip">
+      <div class="telemetry-left">
+        <span class="pulse-dot"></span>
+        <strong>Local Wi-Fi Session Active</strong>
+        <span class="mono-tag">ECDHE NIST P-256 + AES-256-GCM</span>
+        <span id="licenseQuotaTag" class="mono-tag">Quota: 2 Phones + 3 Macs (Trial · 6d left)</span>
+      </div>
+      <div id="telemetryPacket" class="telemetry-packet">
+        Nonce #0001 &middot; Cloud Relay: $0 / 0 bytes &middot; Waiting for action
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- LEFT: macOS Control Center -->
+      <section class="mac-window" aria-label="macOS Samtuk App">
+        <div class="mac-titlebar">
+          <div class="traffic-lights">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="mac-title">Samtuk &mdash; macOS Control Center</div>
+          <div style="width: 44px;"></div>
+        </div>
+
+        <div class="mac-body">
+          <aside class="mac-sidebar">
+            <div class="mac-app-id">
+              <span class="brand-mark" style="width:24px;height:24px;font-size:12px;">S</span>
+              <span>Samtuk</span>
+            </div>
+            <button class="nav-btn active" data-tab="clipboard" type="button">
+              <span>&#128203;</span> Clipboard Sync
+            </button>
+            <button class="nav-btn" data-tab="dropzone" type="button">
+              <span>&#128230;</span> File Drop Zone
+            </button>
+            <button class="nav-btn" data-tab="camera" type="button">
+              <span>&#128247;</span> Camera &amp; PDF Scan
+            </button>
+
+            <div class="sidebar-foot">
+              <div style="font-weight:700;color:var(--text);margin-bottom:4px;">Paired Hub</div>
+              <div>Galaxy SM-F971N</div>
+              <div id="macLicenseFoot" style="margin-top:4px;color:#e3b341;">Trial (6 days left)</div>
+            </div>
+          </aside>
+
+          <div class="mac-content">
+            <div class="hub-banner">
+              <div class="hub-status">
+                <span class="pulse-dot"></span>
+                <div>
+                  <strong>Connected to Galaxy SM-F971N</strong>
+                  <div style="font-size:0.76rem;color:var(--text-muted);">Hardware Keychain + Android Keystore &middot; Local Wi-Fi</div>
+                </div>
+              </div>
+              <span id="macLicenseBadge" class="badge badge-trial">7-Day Trial</span>
+            </div>
+
+            <!-- TAB 1: Bidirectional Clipboard Sync -->
+            <div id="mac-pane-clipboard" class="pane active">
+              <div class="pane-head">
+                <h2>Bidirectional Clipboard Sync</h2>
+                <p>Type text below and push it over the encrypted LAN tunnel. Privacy Guard automatically blocks OTP/banking strings.</p>
+              </div>
+
+              <div class="card">
+                <div class="card-title">
+                  <span>Copy from Mac &rarr; Push to Android</span>
+                  <span class="badge badge-e2ee">E2EE · AES-256-GCM</span>
+                </div>
+                <div class="input-row">
+                  <input id="macClipInput" class="text-input" type="text" placeholder="Enter text to sync to Android..." value="Samtuk LAN E2EE clipboard check">
+                  <button id="macClipSendBtn" class="btn btn-primary" type="button">Copy &amp; Sync &rarr;</button>
+                </div>
+                <div class="preset-row">
+                  <button class="chip-btn" data-preset="mac" data-text="Launch checklist: Escrow + GitHub Pages live" type="button">Sample Note</button>
+                  <button class="chip-btn" data-preset="mac" data-text="https://underjin950-hash.github.io/Samtuk-Public/" type="button">Sample URL</button>
+                  <button class="chip-btn" data-preset="mac" data-text="Your OTP verification code is 482910" type="button">Test OTP Privacy Block</button>
+                </div>
+              </div>
+
+              <div class="card" style="flex:1;">
+                <div class="card-title">
+                  <span>Mac Clipboard History</span>
+                  <button id="clearMacClipBtn" class="btn btn-sm" type="button">Clear</button>
+                </div>
+                <div id="macClipHistory" class="history-list"></div>
+              </div>
+            </div>
+
+            <!-- TAB 2: File Drop Zone -->
+            <div id="mac-pane-dropzone" class="pane">
+              <div class="pane-head">
+                <h2>File Drop Zone (ST3S Streaming)</h2>
+                <p>Click a sample file or drag &amp; drop onto the Drop Zone to test chunked LAN transfer with Pause &amp; Resume.</p>
+              </div>
+
+              <div class="card">
+                <div class="card-title">
+                  <span>Sample Files (Click or Drag to Drop Zone)</span>
+                  <span class="badge badge-e2ee">512 KiB ST3S Chunks</span>
+                </div>
+                <div class="sample-files">
+                  <button class="sample-file" draggable="true" data-fname="Brand_Mockups_Set.png" data-fsize="18.4" type="button">
+                    <span class="fname">Brand_Mockups_Set.png</span>
+                    <span class="fmeta">18.4 MB · Original PNG</span>
+                  </button>
+                  <button class="sample-file" draggable="true" data-fname="Handover_Archive.zip" data-fsize="64.0" type="button">
+                    <span class="fname">Handover_Archive.zip</span>
+                    <span class="fmeta">64.0 MB · ZIP Bundle</span>
+                  </button>
+                  <button class="sample-file" draggable="true" data-fname="Architecture_Spec.pdf" data-fsize="28.5" type="button">
+                    <span class="fname">Architecture_Spec.pdf</span>
+                    <span class="fmeta">28.5 MB · PDF Spec</span>
+                  </button>
+                </div>
+
+                <div id="macDropArea" class="drop-area">
+                  <strong>Drop files here to send to Galaxy SM-F971N</strong>
+                  <span>Drag any sample chip above, drop a file from your computer, or click a sample button</span>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">
+                  <span>Active Transfer Queue</span>
+                  <span id="transferDirectionTag" class="mono-tag">Mac &rarr; Android</span>
+                </div>
+                <div id="transferStatusBox" class="progress-wrap">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong id="txFileName" style="font-size:0.86rem;">No active transfer</strong>
+                    <span id="txPercent" class="mono-tag">0%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="txBar" class="progress-fill"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span id="txDetail" style="font-size:0.77rem;color:var(--text-muted);">Select or drop a file to start chunked transfer</span>
+                    <div style="display:flex;gap:6px;">
+                      <button id="txPauseBtn" class="btn btn-sm" type="button" disabled>Pause</button>
+                      <button id="txCancelBtn" class="btn btn-sm btn-danger" type="button" disabled>Cancel</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="flex:1;">
+                <div class="card-title"><span>Mac Received Items</span></div>
+                <div id="macReceivedFiles" class="history-list" style="max-height:110px;">
+                  <div style="font-size:0.8rem;color:var(--text-muted);">Drop items on Android&rsquo;s Drop Zone to receive them here.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: Remote Camera & PDF Scan -->
+            <div id="mac-pane-camera" class="pane">
+              <div class="pane-head">
+                <h2>Remote Camera &amp; Document Scan</h2>
+                <p>Request an explicit user-approved still photo or multi-page PDF scan from Galaxy directly to Mac.</p>
+              </div>
+
+              <div class="card">
+                <div class="card-title">
+                  <span>Trigger Capture on Phone</span>
+                  <span id="camRequestState" class="badge badge-e2ee">Ready</span>
+                </div>
+                <div class="input-row">
+                  <button id="reqPhotoBtn" class="btn btn-primary" type="button">&#128247; Request Take Photo</button>
+                  <button id="reqPdfBtn" class="btn" type="button">&#128196; Request Scan PDF (2 Pages)</button>
+                </div>
+              </div>
+
+              <div class="card" style="flex:1;">
+                <div class="card-title">
+                  <span>Mac Capture Preview</span>
+                  <button id="clearPreviewBtn" class="btn btn-sm" type="button">Clear Preview</button>
+                </div>
+                <div id="macPreviewBox" class="preview-box">
+                  <div style="color:var(--text-muted);font-size:0.85rem;">
+                    Click <strong>Request Take Photo</strong> or <strong>Request Scan PDF</strong> above, then approve the request on the Android phone screen &rarr;
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MIDDLE: Encrypted LAN Bridge -->
+      <div class="lan-bridge" aria-hidden="true">
+        <div id="bridgeArrowTop" class="bridge-arrow">&harr;</div>
+        <div class="bridge-line"></div>
+        <div id="bridgeBadge" class="bridge-badge">
+          LAN<br>E2EE<br>P-256
+        </div>
+        <div class="bridge-line"></div>
+        <div id="bridgeArrowBot" class="bridge-arrow">&harr;</div>
+      </div>
+
+      <!-- RIGHT: Android Phone Screen -->
+      <aside class="phone-frame" aria-label="Android Samtuk App">
+        <div class="phone-screen">
+          <div class="phone-statusbar">
+            <span>5G &middot; Wi-Fi E2EE</span>
+            <span>SM-F971N · 89%</span>
+          </div>
+
+          <div class="phone-header">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="font-size:0.95rem;">Samtuk</strong>
+              <span id="phoneLicenseBadge" class="badge badge-trial">Trial · 6d</span>
+            </div>
+            <span style="font-size:0.73rem;color:#56d364;font-weight:600;">&#9679; Connected</span>
+          </div>
+
+          <div class="phone-tabs">
+            <button class="ptab active" data-tab="clipboard" type="button">Clipboard</button>
+            <button class="ptab" data-tab="dropzone" type="button">Drop Zone</button>
+            <button class="ptab" data-tab="camera" type="button">Camera</button>
+          </div>
+
+          <div class="phone-content">
+            <!-- ANDROID CLIPBOARD -->
+            <div id="phone-pane-clipboard" class="pane active">
+              <div class="phone-card">
+                <div class="card-title" style="font-size:0.74rem;">
+                  <span>Copy on Android &rarr; Mac</span>
+                  <span class="badge badge-e2ee">Auto-Sync ON</span>
+                </div>
+                <input id="phoneClipInput" class="text-input" type="text" style="font-size:0.82rem;" value="Galaxy clipboard reply via local Wi-Fi">
+                <button id="phoneClipSendBtn" class="btn btn-primary btn-sm" type="button">&larr; Copy &amp; Sync to Mac</button>
+              </div>
+
+              <div class="phone-card" style="flex:1;">
+                <div class="card-title" style="font-size:0.74rem;">
+                  <span>Android Clipboard History</span>
+                  <button id="clearPhoneClipBtn" class="btn btn-sm" type="button">Clear</button>
+                </div>
+                <div id="phoneClipHistory" class="history-list" style="max-height:310px;"></div>
+              </div>
+            </div>
+
+            <!-- ANDROID DROP ZONE -->
+            <div id="phone-pane-dropzone" class="pane">
+              <div id="phoneDropArea" class="drop-area" style="padding:14px 10px;">
+                <strong style="font-size:0.84rem;">Phone Drop Zone</strong>
+                <span style="font-size:0.74rem;">Drop file or tap sample below to send &larr; to Mac</span>
+              </div>
+
+              <div class="phone-card">
+                <div class="card-title" style="font-size:0.74rem;"><span>Quick Send from Phone</span></div>
+                <button id="phoneSendSampleBtn" class="btn btn-sm" type="button">&larr; Send Field_Notes_Photo.jpg (12.6 MB)</button>
+              </div>
+
+              <div class="phone-card" style="flex:1;">
+                <div class="card-title" style="font-size:0.74rem;">
+                  <span>Received from Mac</span>
+                  <span id="phoneTxBadge" class="mono-tag">Idle</span>
+                </div>
+                <div id="phoneReceivedFiles" class="history-list" style="max-height:240px;">
+                  <div style="font-size:0.78rem;color:var(--text-muted);">Waiting for Mac Drop Zone transfer...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ANDROID CAMERA STATUS -->
+            <div id="phone-pane-camera" class="pane">
+              <div class="phone-card">
+                <div class="card-title" style="font-size:0.74rem;">
+                  <span>Camera &amp; Scan Guard</span>
+                  <span class="badge badge-e2ee">FLAG_SECURE</span>
+                </div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">
+                  Camera requests from paired Mac always require explicit user approval before opening the lens.
+                </div>
+                <div id="phoneCamLog" style="font-size:0.78rem;color:#79c0ff;">
+                  Listening for Mac capture requests...
+                </div>
+              </div>
+
+              <div class="phone-card" style="flex:1;justify-content:center;align-items:center;text-align:center;">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                <div style="font-size:0.82rem;font-weight:600;">Ready for Mac Request</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Click <strong>Request Take Photo</strong> or <strong>Request Scan PDF</strong> on the Mac screen.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ANDROID CAPTURE APPROVAL OVERLAY -->
+          <div id="phoneCamModal" class="phone-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-sheet">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="badge badge-e2ee">FLAG_SECURE · USER GATE</span>
+                <span style="font-size:0.72rem;color:var(--text-muted);">90s TTL</span>
+              </div>
+              <strong id="modalTitle" style="font-size:1rem;">Camera Request from Mac</strong>
+              <div id="modalDesc" style="font-size:0.82rem;color:var(--text-muted);">
+                Your paired Mac requested a high-resolution still photo. Tap Allow to capture and send directly over local Wi-Fi.
+              </div>
+              <div id="modalCaptureStage" style="display:none;background:#0d1218;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;font-size:0.8rem;color:#79c0ff;">
+                Capturing &amp; encrypting payload...
+              </div>
+              <div id="modalButtons" style="display:flex;gap:8px;margin-top:4px;">
+                <button id="denyCamBtn" class="btn btn-danger" style="flex:1;" type="button">Deny</button>
+                <button id="approveCamBtn" class="btn btn-success" style="flex:1.4;" type="button">Approve &amp; Capture</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="phoneToast" class="phone-toast">Synced</div>
+        </div>
+      </aside>
+    </div>
+
+    <p class="demo-footer">
+      Pure HTML/CSS/JS interactive browser simulator &middot; Zero external dependencies &middot; Zero cloud relay servers.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      let nonce = 1;
+      let licenseMode = "trial"; // "trial" | "active"
+      let activeTab = "clipboard";
+
+      // State for File Transfer
+      let txTimer = null;
+      let txState = null; // { name, sizeMB, progress, direction, paused }
+
+      // State for Camera Request
+      let pendingCamKind = null; // "photo" | "pdf"
+
+      const telemetryPacket = document.getElementById("telemetryPacket");
+      const bridgeBadge = document.getElementById("bridgeBadge");
+      const bridgeArrowTop = document.getElementById("bridgeArrowTop");
+      const bridgeArrowBot = document.getElementById("bridgeArrowBot");
+
+      const licenseToggleBtn = document.getElementById("licenseToggleBtn");
+      const licenseChip = document.getElementById("licenseChip");
+      const licenseQuotaTag = document.getElementById("licenseQuotaTag");
+      const macLicenseFoot = document.getElementById("macLicenseFoot");
+      const macLicenseBadge = document.getElementById("macLicenseBadge");
+      const phoneLicenseBadge = document.getElementById("phoneLicenseBadge");
+
+      const macClipInput = document.getElementById("macClipInput");
+      const macClipSendBtn = document.getElementById("macClipSendBtn");
+      const macClipHistory = document.getElementById("macClipHistory");
+      const clearMacClipBtn = document.getElementById("clearMacClipBtn");
+
+      const phoneClipInput = document.getElementById("phoneClipInput");
+      const phoneClipSendBtn = document.getElementById("phoneClipSendBtn");
+      const phoneClipHistory = document.getElementById("phoneClipHistory");
+      const clearPhoneClipBtn = document.getElementById("clearPhoneClipBtn");
+
+      const macDropArea = document.getElementById("macDropArea");
+      const phoneDropArea = document.getElementById("phoneDropArea");
+      const txFileName = document.getElementById("txFileName");
+      const txPercent = document.getElementById("txPercent");
+      const txBar = document.getElementById("txBar");
+      const txDetail = document.getElementById("txDetail");
+      const txPauseBtn = document.getElementById("txPauseBtn");
+      const txCancelBtn = document.getElementById("txCancelBtn");
+      const transferDirectionTag = document.getElementById("transferDirectionTag");
+      const macReceivedFiles = document.getElementById("macReceivedFiles");
+      const phoneReceivedFiles = document.getElementById("phoneReceivedFiles");
+      const phoneTxBadge = document.getElementById("phoneTxBadge");
+      const phoneSendSampleBtn = document.getElementById("phoneSendSampleBtn");
+
+      const reqPhotoBtn = document.getElementById("reqPhotoBtn");
+      const reqPdfBtn = document.getElementById("reqPdfBtn");
+      const camRequestState = document.getElementById("camRequestState");
+      const macPreviewBox = document.getElementById("macPreviewBox");
+      const clearPreviewBtn = document.getElementById("clearPreviewBtn");
+      const phoneCamModal = document.getElementById("phoneCamModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalCaptureStage = document.getElementById("modalCaptureStage");
+      const modalButtons = document.getElementById("modalButtons");
+      const approveCamBtn = document.getElementById("approveCamBtn");
+      const denyCamBtn = document.getElementById("denyCamBtn");
+      const phoneCamLog = document.getElementById("phoneCamLog");
+      const phoneToast = document.getElementById("phoneToast");
+
+      function nowTime() {
+        return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+
+      function bumpTelemetry(direction, label) {
+        nonce += 1;
+        const hex = nonce.toString(16).padStart(4, "0");
+        telemetryPacket.textContent = "Nonce #0x" + hex + " · " + direction + " · " + label + " · Cloud: 0 bytes";
+        telemetryPacket.classList.add("flash");
+        bridgeBadge.classList.add("sending");
+        const arrow = direction.indexOf("Mac ->") === 0 ? "→" : (direction.indexOf("Android ->") === 0 ? "←" : "↔");
+        bridgeArrowTop.textContent = arrow;
+        bridgeArrowBot.textContent = arrow;
+        setTimeout(() => {
+          telemetryPacket.classList.remove("flash");
+          bridgeBadge.classList.remove("sending");
+        }, 750);
+      }
+
+      function showPhoneToast(msg) {
+        phoneToast.textContent = msg;
+        phoneToast.classList.add("show");
+        clearTimeout(showPhoneToast._t);
+        showPhoneToast._t = setTimeout(() => phoneToast.classList.remove("show"), 2000);
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll(".nav-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+        });
+        document.querySelectorAll(".ptab").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+        });
+        ["clipboard", "dropzone", "camera"].forEach((t) => {
+          document.getElementById("mac-pane-" + t).classList.toggle("active", t === tab);
+          document.getElementById("phone-pane-" + t).classList.toggle("active", t === tab);
+        });
+      }
+
+      document.querySelectorAll(".nav-btn, .ptab").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      // 1. Offline ECDSA P-256 License Toggle
+      function renderLicense() {
+        const isActive = licenseMode === "active";
+        licenseToggleBtn.classList.toggle("active", isActive);
+        licenseChip.textContent = isActive ? "Active (Plus)" : "7-Day Trial";
+        licenseQuotaTag.textContent = isActive
+          ? "Quota: 2 Phones + 4 Macs/Tablets · Offline ECDSA P-256 Valid"
+          : "Quota: 2 Phones + 3 Macs (Trial · 6d left)";
+        macLicenseFoot.textContent = isActive ? "Plus Active (ECDSA OK)" : "Trial (6 days left)";
+        macLicenseFoot.style.color = isActive ? "#56d364" : "#e3b341";
+        macLicenseBadge.textContent = isActive ? "Active · Plus" : "7-Day Trial";
+        macLicenseBadge.className = "badge " + (isActive ? "badge-active" : "badge-trial");
+        phoneLicenseBadge.textContent = isActive ? "Plus · Active" : "Trial · 6d";
+        phoneLicenseBadge.className = "badge " + (isActive ? "badge-active" : "badge-trial");
+      }
+
+      licenseToggleBtn.addEventListener("click", () => {
+        licenseMode = licenseMode === "trial" ? "active" : "trial";
+        renderLicense();
+        bumpTelemetry("Local Verify", "ECDSA P-256 signature -> " + (licenseMode === "active" ? "Active (Plus)" : "7-Day Trial"));
+        showPhoneToast(licenseMode === "active" ? "ECDSA P-256: Plus Active" : "7-Day Trial Mode");
+      });
+
+      // 2. Bidirectional Clipboard Sync
+      const SENSITIVE_RE = /\b(otp|passcode|verification\s*code|password|pin)\b|\b\d{4,8}\b/i;
+
+      function createHistoryItem(text, sourceLabel, blocked) {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+
+        const badge = document.createElement("span");
+        badge.className = blocked ? "badge badge-warn" : "badge badge-e2ee";
+        badge.textContent = blocked ? "Blocked · Privacy Guard" : "E2EE · AES-256-GCM";
+
+        const rightMeta = document.createElement("span");
+        rightMeta.textContent = sourceLabel + " · " + nowTime();
+
+        meta.appendChild(badge);
+        meta.appendChild(rightMeta);
+
+        const body = document.createElement("div");
+        body.className = "history-text";
+        body.textContent = blocked ? "[Excluded from sync: OTP / sensitive numeric code detected]" : text;
+
+        div.appendChild(meta);
+        div.appendChild(body);
+        return div;
+      }
+
+      function pushClipboard(fromSide, text) {
+        const clean = (text || "").trim();
+        if (!clean) return;
+        const isSensitive = SENSITIVE_RE.test(clean) && /otp|code|password|pin/i.test(clean);
+        if (fromSide === "mac") {
+          if (isSensitive) {
+            macClipHistory.prepend(createHistoryItem(clean, "Local Mac Guard", true));
+            bumpTelemetry("Mac Guard", "Blocked sensitive OTP pattern locally");
+            showPhoneToast("Privacy Guard: Sensitive clip not sent");
+            return;
+          }
+          macClipHistory.prepend(createHistoryItem(clean, "Copied on Mac", false));
+          phoneClipHistory.prepend(createHistoryItem(clean, "From Mac", false));
+          bumpTelemetry("Mac -> Android", "Clipboard AES-256-GCM (" + clean.length + " chars)");
+          showPhoneToast("Synced from Mac (E2EE)");
+        } else {
+          if (isSensitive) {
+            phoneClipHistory.prepend(createHistoryItem(clean, "Android Privacy Guard", true));
+            bumpTelemetry("Android Guard", "Blocked sensitive OTP pattern locally");
+            showPhoneToast("Privacy Guard: Blocked on Android");
+            return;
+          }
+          phoneClipHistory.prepend(createHistoryItem(clean, "Copied on Galaxy", false));
+          macClipHistory.prepend(createHistoryItem(clean, "From SM-F971N", false));
+          bumpTelemetry("Android -> Mac", "Clipboard AES-256-GCM (" + clean.length + " chars)");
+          showPhoneToast("Copied & Pushed to Mac");
+        }
+      }
+
+      macClipSendBtn.addEventListener("click", () => pushClipboard("mac", macClipInput.value));
+      phoneClipSendBtn.addEventListener("click", () => pushClipboard("phone", phoneClipInput.value));
+
+      macClipInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") pushClipboard("mac", macClipInput.value);
+      });
+      phoneClipInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") pushClipboard("phone", phoneClipInput.value);
+      });
+
+      document.querySelectorAll(".chip-btn[data-preset='mac']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-text");
+          macClipInput.value = val;
+          pushClipboard("mac", val);
+        });
+      });
+
+      clearMacClipBtn.addEventListener("click", () => { macClipHistory.innerHTML = ""; });
+      clearPhoneClipBtn.addEventListener("click", () => { phoneClipHistory.innerHTML = ""; });
+
+      // Seed initial items
+      macClipHistory.prepend(createHistoryItem("Ready for zero-server local Wi-Fi sync.", "Session Init", false));
+      phoneClipHistory.prepend(createHistoryItem("Paired with Mac over ECDHE P-256.", "Session Init", false));
+
+      // 3. File Drop Zone Transfer (with Pause / Resume & Drag-and-Drop)
+      function addReceivedFileRow(targetList, fname, sizeLabel, direction) {
+        if (targetList.children.length === 1 && targetList.children[0].tagName !== "DIV" ||
+            (targetList.children.length === 1 && !targetList.children[0].classList.contains("history-item"))) {
+          targetList.innerHTML = "";
+        }
+        const item = document.createElement("div");
+        item.className = "history-item";
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+        const badge = document.createElement("span");
+        badge.className = "badge badge-e2ee";
+        badge.textContent = "SHA-256 OK · ST3S";
+        const right = document.createElement("span");
+        right.textContent = direction + " · " + nowTime();
+        meta.appendChild(badge);
+        meta.appendChild(right);
+
+        const body = document.createElement("div");
+        body.className = "history-text";
+        body.textContent = fname + " (" + sizeLabel + ")";
+        item.appendChild(meta);
+        item.appendChild(body);
+        targetList.prepend(item);
+      }
+
+      function renderTransferUI() {
+        if (!txState) {
+          txFileName.textContent = "No active transfer";
+          txPercent.textContent = "0%";
+          txBar.style.width = "0%";
+          txBar.className = "progress-fill";
+          txDetail.textContent = "Select or drop a file to start chunked transfer";
+          txPauseBtn.disabled = true;
+          txPauseBtn.textContent = "Pause";
+          txCancelBtn.disabled = true;
+          phoneTxBadge.textContent = "Idle";
+          return;
+        }
+        txFileName.textContent = txState.name + " (" + txState.sizeMB.toFixed(1) + " MB)";
+        const pct = Math.min(100, Math.round(txState.progress));
+        txPercent.textContent = pct + "%";
+        txBar.style.width = pct + "%";
+        transferDirectionTag.textContent = txState.direction === "mac-to-phone" ? "Mac → Android" : "Android → Mac";
+
+        const totalChunks = Math.max(2, Math.round(txState.sizeMB * 2));
+        const sentChunks = Math.min(totalChunks, Math.round((pct / 100) * totalChunks));
+
+        if (pct >= 100) {
+          txBar.className = "progress-fill done";
+          txDetail.textContent = "Completed · " + totalChunks + "/" + totalChunks + " chunks · SHA-256 verified";
+          txPauseBtn.disabled = true;
+          txCancelBtn.disabled = true;
+          phoneTxBadge.textContent = "Verified";
+        } else if (txState.paused) {
+          txBar.className = "progress-fill paused";
+          txDetail.textContent = "Paused at " + sentChunks + "/" + totalChunks + " chunks (ST3S resume point saved)";
+          txPauseBtn.disabled = false;
+          txPauseBtn.textContent = "Resume";
+          txCancelBtn.disabled = false;
+          phoneTxBadge.textContent = "Paused " + pct + "%";
+        } else {
+          txBar.className = "progress-fill";
+          txDetail.textContent = "Streaming " + sentChunks + "/" + totalChunks + " chunks (512 KiB ST3S · ~114 MB/s)";
+          txPauseBtn.disabled = false;
+          txPauseBtn.textContent = "Pause";
+          txCancelBtn.disabled = false;
+          phoneTxBadge.textContent = pct + "%";
+        }
+      }
+
+      function tickTransfer() {
+        if (!txState || txState.paused) return;
+        const step = Math.max(3.5, 160 / Math.max(12, txState.sizeMB));
+        txState.progress = Math.min(100, txState.progress + step);
+        renderTransferUI();
+        if (txState.progress >= 100) {
+          clearInterval(txTimer);
+          txTimer = null;
+          const target = txState.direction === "mac-to-phone" ? phoneReceivedFiles : macReceivedFiles;
+          const dirLabel = txState.direction === "mac-to-phone" ? "From Mac" : "From Galaxy";
+          addReceivedFileRow(target, txState.name, txState.sizeMB.toFixed(1) + " MB", dirLabel);
+          bumpTelemetry(
+            txState.direction === "mac-to-phone" ? "Mac -> Android" : "Android -> Mac",
+            "ST3S File Verified: " + txState.name
+          );
+          showPhoneToast(txState.direction === "mac-to-phone" ? "Received " + txState.name : "Sent " + txState.name);
+        }
+      }
+
+      function startTransfer(name, sizeMB, direction) {
+        switchTab("dropzone");
+        clearInterval(txTimer);
+        txState = { name, sizeMB: Math.max(0.5, sizeMB), progress: 4, direction, paused: false };
+        renderTransferUI();
+        bumpTelemetry(
+          direction === "mac-to-phone" ? "Mac -> Android" : "Android -> Mac",
+          "ST3S Stream Started (" + name + ")"
+        );
+        txTimer = setInterval(tickTransfer, 160);
+      }
+
+      txPauseBtn.addEventListener("click", () => {
+        if (!txState || txState.progress >= 100) return;
+        txState.paused = !txState.paused;
+        renderTransferUI();
+        bumpTelemetry("ST3S Control", txState.paused ? "Transfer paused (offset saved)" : "Transfer resumed from saved offset");
+      });
+
+      txCancelBtn.addEventListener("click", () => {
+        clearInterval(txTimer);
+        txTimer = null;
+        txState = null;
+        renderTransferUI();
+        bumpTelemetry("ST3S Control", "Transfer cancelled cleanly");
+      });
+
+      document.querySelectorAll(".sample-file").forEach((el) => {
+        el.addEventListener("click", () => {
+          startTransfer(el.getAttribute("data-fname"), parseFloat(el.getAttribute("data-fsize")), "mac-to-phone");
+        });
+        el.addEventListener("dragstart", (e) => {
+          e.dataTransfer.setData("application/x-samtuk-sample", JSON.stringify({
+            name: el.getAttribute("data-fname"),
+            sizeMB: parseFloat(el.getAttribute("data-fsize"))
+          }));
+        });
+      });
+
+      phoneSendSampleBtn.addEventListener("click", () => {
+        startTransfer("Field_Notes_Photo.jpg", 12.6, "phone-to-mac");
+      });
+
+      function bindDropTarget(zoneEl, direction) {
+        ["dragenter", "dragover"].forEach((ev) => {
+          zoneEl.addEventListener(ev, (e) => {
+            e.preventDefault();
+            zoneEl.classList.add("drag-over");
+          });
+        });
+        ["dragleave", "drop"].forEach((ev) => {
+          zoneEl.addEventListener(ev, (e) => {
+            e.preventDefault();
+            zoneEl.classList.remove("drag-over");
+          });
+        });
+        zoneEl.addEventListener("drop", (e) => {
+          const sampleRaw = e.dataTransfer.getData("application/x-samtuk-sample");
+          if (sampleRaw) {
+            const parsed = JSON.parse(sampleRaw);
+            startTransfer(parsed.name, parsed.sizeMB, direction);
+            return;
+          }
+          if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            const f = e.dataTransfer.files[0];
+            const mb = Math.max(1.2, (f.size || 4200000) / (1024 * 1024));
+            startTransfer(f.name, mb, direction);
+          }
+        });
+      }
+
+      bindDropTarget(macDropArea, "mac-to-phone");
+      bindDropTarget(phoneDropArea, "phone-to-mac");
+
+      // 4. Remote Camera & Multi-Page PDF Scan
+      function renderScanPreview(kind) {
+        if (kind === "photo") {
+          macPreviewBox.innerHTML = `
+            <div class="preview-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.9rem;">Remote_Capture_Studio.jpg</strong>
+                <span class="badge badge-e2ee">3060 × 4080 · 4.77 MB · E2EE JPEG</span>
+              </div>
+              <svg viewBox="0 0 420 180" style="width:100%;height:175px;border-radius:10px;border:1px solid #283241;background:#0b1017;" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="deskGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#172231"/>
+                    <stop offset="100%" stop-color="#0f151e"/>
+                  </linearGradient>
+                </defs>
+                <rect width="420" height="180" fill="url(#deskGrad)"/>
+                <rect x="34" y="28" width="150" height="106" rx="10" fill="#1e2a3a" stroke="#3b82f6" stroke-width="1.5"/>
+                <rect x="46" y="42" width="126" height="72" rx="4" fill="#0d141f"/>
+                <circle cx="109" cy="78" r="18" fill="rgba(47,129,247,0.22)" stroke="#58a6ff" stroke-width="1.5"/>
+                <path d="M103 78l4 4 9-9" stroke="#3fb950" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <rect x="220" y="34" width="166" height="114" rx="12" fill="#161f2c" stroke="#30363d"/>
+                <text x="236" y="64" fill="#f0f6fc" font-family="sans-serif" font-size="13" font-weight="700">Original Still Photo</text>
+                <text x="236" y="86" fill="#8b949e" font-family="monospace" font-size="11">Format: public.jpeg</text>
+                <text x="236" y="104" fill="#8b949e" font-family="monospace" font-size="11">Res: 3060 x 4080 px</text>
+                <text x="236" y="122" fill="#56d364" font-family="monospace" font-size="11">Verified: AES-256-GCM</text>
+              </svg>
+            </div>`;
+        } else {
+          macPreviewBox.innerHTML = `
+            <div class="preview-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.9rem;">Scanned_Document_2Pages.pdf</strong>
+                <span class="badge badge-e2ee">%PDF-1.4 · 2 Pages · 631×842 pt</span>
+              </div>
+              <svg viewBox="0 0 420 180" style="width:100%;height:175px;border-radius:10px;border:1px solid #283241;background:#0b1017;" xmlns="http://www.w3.org/2000/svg">
+                <rect width="420" height="180" fill="#0d121a"/>
+                <g transform="translate(46,20)">
+                  <rect width="110" height="140" rx="6" fill="#f6f8fa" stroke="#3b82f6" stroke-width="1.6"/>
+                  <rect x="14" y="18" width="52" height="8" rx="3" fill="#1f6feb"/>
+                  <rect x="14" y="36" width="82" height="5" rx="2" fill="#8b949e"/>
+                  <rect x="14" y="48" width="76" height="5" rx="2" fill="#adb5bd"/>
+                  <rect x="14" y="60" width="80" height="5" rx="2" fill="#adb5bd"/>
+                  <rect x="14" y="78" width="82" height="34" rx="4" fill="#e6edf5"/>
+                  <text x="36" y="128" fill="#1f2937" font-family="monospace" font-size="10" font-weight="700">PAGE 1</text>
+                </g>
+                <g transform="translate(178,20)">
+                  <rect width="110" height="140" rx="6" fill="#f6f8fa" stroke="#30363d" stroke-width="1.5"/>
+                  <rect x="14" y="18" width="60" height="8" rx="3" fill="#238636"/>
+                  <rect x="14" y="36" width="82" height="5" rx="2" fill="#8b949e"/>
+                  <rect x="14" y="48" width="68" height="5" rx="2" fill="#adb5bd"/>
+                  <rect x="14" y="60" width="78" height="5" rx="2" fill="#adb5bd"/>
+                  <rect x="14" y="76" width="44" height="14" rx="3" fill="#d1fae5"/>
+                  <text x="36" y="128" fill="#1f2937" font-family="monospace" font-size="10" font-weight="700">PAGE 2</text>
+                </g>
+                <text x="306" y="68" fill="#f0f6fc" font-family="sans-serif" font-size="12" font-weight="700">Rectified Scan</text>
+                <text x="306" y="88" fill="#8b949e" font-family="monospace" font-size="10">2 pages merged</text>
+                <text x="306" y="106" fill="#56d364" font-family="monospace" font-size="10">Saved to Mac</text>
+              </svg>
+            </div>`;
+        }
+      }
+
+      function requestCapture(kind) {
+        switchTab("camera");
+        pendingCamKind = kind;
+        camRequestState.textContent = "Waiting for Phone Approval…";
+        camRequestState.className = "badge badge-trial";
+        reqPhotoBtn.disabled = true;
+        reqPdfBtn.disabled = true;
+
+        modalTitle.textContent = kind === "photo" ? "Camera Request from Mac" : "Document Scan Request from Mac";
+        modalDesc.textContent = kind === "photo"
+          ? "Your Mac requested a still photo. Tap Approve & Capture to take an encrypted photo directly to Mac."
+          : "Your Mac requested a 2-page PDF scan. Tap Approve & Capture to rectify pages and send PDF to Mac.";
+        modalCaptureStage.style.display = "none";
+        modalButtons.style.display = "flex";
+        phoneCamModal.classList.add("open");
+        phoneCamLog.textContent = "Pending user approval (" + kind.toUpperCase() + ")…";
+        bumpTelemetry("Mac -> Android", "Camera REQUEST (" + kind.toUpperCase() + ")");
+      }
+
+      reqPhotoBtn.addEventListener("click", () => requestCapture("photo"));
+      reqPdfBtn.addEventListener("click", () => requestCapture("pdf"));
+
+      denyCamBtn.addEventListener("click", () => {
+        phoneCamModal.classList.remove("open");
+        reqPhotoBtn.disabled = false;
+        reqPdfBtn.disabled = false;
+        camRequestState.textContent = "Declined on Phone";
+        camRequestState.className = "badge badge-warn";
+        phoneCamLog.textContent = "Request cancelled by user.";
+        bumpTelemetry("Android -> Mac", "Camera request CANCELLED");
+        showPhoneToast("Capture request cancelled");
+      });
+
+      approveCamBtn.addEventListener("click", () => {
+        const kind = pendingCamKind || "photo";
+        modalButtons.style.display = "none";
+        modalCaptureStage.style.display = "block";
+        modalCaptureStage.textContent = kind === "photo"
+          ? "Capturing photo & encrypting (AES-256-GCM)…"
+          : "Capturing 2 rectified pages & building PDF…";
+        camRequestState.textContent = "Receiving from SM-F971N…";
+        bumpTelemetry("Android -> Mac", "Camera APPROVED · Streaming payload");
+
+        setTimeout(() => {
+          phoneCamModal.classList.remove("open");
+          reqPhotoBtn.disabled = false;
+          reqPdfBtn.disabled = false;
+          camRequestState.textContent = kind === "photo" ? "Photo Received" : "2-Page PDF Received";
+          camRequestState.className = "badge badge-active";
+          phoneCamLog.textContent = (kind === "photo" ? "Original JPEG" : "2-Page PDF") + " sent to Mac.";
+          renderScanPreview(kind);
+          bumpTelemetry("Android -> Mac", kind === "photo" ? "Received JPEG (4.77 MB)" : "Received 2-Page PDF");
+          showPhoneToast("Sent to Mac successfully");
+        }, 700);
+      });
+
+      clearPreviewBtn.addEventListener("click", () => {
+        macPreviewBox.innerHTML = '<div style="color:var(--text-muted);font-size:0.85rem;">Click <strong>Request Take Photo</strong> or <strong>Request Scan PDF</strong> above, then approve the request on the Android phone screen &rarr;</div>';
+        camRequestState.textContent = "Ready";
+        camRequestState.className = "badge badge-e2ee";
+      });
+
+      renderLicense();
+      renderTransferUI();
+    })();
+  </script>
+</body>
+</html>
