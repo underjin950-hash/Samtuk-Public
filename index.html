@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samtuk — Zero-Server E2EE Continuity for Mac &amp; Android</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-alt: #1c222b;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --accent-hover: #58a6ff;
+      --badge-bg: rgba(47, 129, 247, 0.14);
+      --green: #3fb950;
+      --amber: #d29922;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-hover); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 17, 23, 0.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .brand-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #1f6feb, #58a6ff);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; }
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-hover);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent-hover); background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1f6feb; border-color: #58a6ff; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .meta-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .meta-val { font-size: 1.05rem; font-weight: 700; margin-top: 4px; }
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.55rem; margin: 0 0 18px; letter-spacing: -0.01em; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 1.08rem; }
+    .card p, .card li { color: var(--muted); font-size: 0.94rem; }
+    .card ul { margin: 8px 0 0; padding-left: 18px; }
+    .card li + li { margin-top: 6px; }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    figure img {
+      width: 100%;
+      height: 240px;
+      object-fit: contain;
+      background: #090c10;
+      display: block;
+    }
+    figcaption {
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      background: rgba(110, 118, 129, 0.18);
+      padding: 2px 6px;
+      border-radius: 4px;
+      word-break: break-all;
+    }
+    .status-pass { color: var(--green); font-weight: 600; }
+    .status-hold { color: var(--amber); font-weight: 600; }
+    footer {
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-dot">S</span>
+        <span>Samtuk (v1.0.0-rc2)</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#acquisition">Acquisition</a>
+        <a href="https://github.com/underjin950-hash/Samtuk-Public">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">IndieMaker Verification &amp; Acquisition Overview &middot; Pre-Launch</span>
+      <h1>Zero-Server E2EE Continuity Between Apple Silicon Mac &amp; Android</h1>
+      <p class="subtitle">
+        Samtuk connects Apple Silicon macOS (14+) and Android (10&ndash;17) directly over local Wi-Fi with
+        <strong>$0 mandatory cloud infrastructure</strong>, no ADB, no root, and hardware-backed encryption keys.
+      </p>
+
+      <div class="cta-row" id="downloads">
+        <a class="btn btn-primary" href="https://github.com/underjin950-hash/Samtuk-Public/releases/download/v1.0.0-rc2/Samtuk-macOS-arm64-1.0.0-rc2.dmg">
+          Download macOS DMG (Apple Silicon arm64 &middot; 46.3 MB)
+        </a>
+        <a class="btn btn-primary" href="https://github.com/underjin950-hash/Samtuk-Public/releases/download/v1.0.0-rc2/Samtuk-Android-Direct-1.0.0-rc2.apk">
+          Download Android APK (Direct &middot; 285 KB)
+        </a>
+        <a class="btn" href="https://github.com/underjin950-hash/Samtuk-Public/releases/tag/v1.0.0-rc2">
+          Release Notes &amp; Checksums
+        </a>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--muted); margin: 0;">
+        <strong>Note for Test Builds:</strong> Both binaries include a built-in 7-day evaluation trial and are
+        <strong>ad-hoc signed reference builds</strong> (no developer signing keys included). On macOS, open via
+        <em>Right-Click &rarr; Open</em> or allow in <em>System Settings &rarr; Privacy &amp; Security</em>.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="meta-label">Platforms</div>
+          <div class="meta-val">macOS 14+ (arm64) &amp; Android 10&ndash;17</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Mandatory Server Cost</div>
+          <div class="meta-val">$0 / month (Local Wi-Fi Default)</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Stage &amp; Metrics</div>
+          <div class="meta-val">Pre-Launch &middot; 0 Users &middot; $0 Revenue</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Asking Price</div>
+          <div class="meta-val">$2,900 USD (Negotiable &middot; Escrow)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Core Capabilities &amp; Verification Status</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Verified Live on Real Devices (<span class="status-pass">PASS</span>)</h3>
+          <ul>
+            <li><strong>Zero-Config Local Pairing</strong>: QR scan (<code>samtuk-pair://v2</code>, zero secrets) or LAN discovery + 6-digit PIN &amp; mutual SAS verification.</li>
+            <li><strong>E2EE Clipboard Sync</strong>: Bidirectional text &amp; original-quality image sync (NIST P-256 ECDHE + AES-256-GCM; Keychain &amp; Android Keystore) with automatic banking/payment/OTP app exclusion.</li>
+            <li><strong>Drop Zone File &amp; Folder Transfer</strong>: Multi-GiB chunked streaming with SHA-256 integrity checks &amp; disconnect resume.</li>
+            <li><strong>Remote Camera &amp; Multi-Page PDF Scan</strong>: Notification-gated user approval on Android; original JPEG capture &amp; multi-page PDF delivery directly to Mac.</li>
+            <li><strong>Multi-Device Hierarchy &amp; Localization</strong>: Smartphone-centric hierarchy with <code>KO / EN / JA</code> live switching and Light/Dark parity.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Architecture &amp; Checksums (<code>v1.0.0-rc2</code>)</h3>
+          <ul>
+            <li><strong>macOS App</strong>: Native Swift/AppKit Control Center + isolated bundled CPython 3.13.18 daemon (<code>cryptography</code>, <code>cffi</code>, <code>pycparser</code> only; zero Homebrew/system deps).</li>
+            <li><strong>Android App</strong>: Pure Java 8, zero 3rd-party DEX dependencies, programmatic monochrome icons. Separate Google Play API 36 build physically strips Accessibility &amp; Notification Listener.</li>
+            <li><strong>SBOM Hygiene</strong>: 71 / 71 permissive OSS components (0 GPL / AGPL / LGPL / MPL / SSPL).</li>
+            <li><strong>macOS DMG SHA-256</strong>:<br><code>3e64d8eba663757ea4884e30fc42349e100b022ed9a4b94abae7fec4381c1d46</code></li>
+            <li><strong>Android APK SHA-256</strong>:<br><code>8eb54002b5951d1422b32171e15070fead906fec13087b0fbd2e64d2302bc978</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h3>Transparent Scope &amp; Buyer Provisioning Notes (<span class="status-hold">HOLD on Unsigned RC</span>)</h3>
+        <ul>
+          <li><strong>Finder Drive (<code>SamtukFinder.appex</code>)</strong>: Code and protocol unit tests pass; live macOS <code>fileproviderd</code> mounting requires the Buyer&rsquo;s Apple Developer ID Team signing + matching App Group entitlement.</li>
+          <li><strong>Direct Messenger Replies</strong>: Opt-in notification listener &amp; Mac Notification Center UI verified; live 3rd-party messenger replies require dedicated test messenger accounts on Buyer QA.</li>
+          <li><strong>SMS OTP Auto-Sync</strong>: Intentionally omitted for security and Google Play / Android platform policy compliance.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>Real Installed Build Screenshots</h2>
+      <div class="shot-grid">
+        <figure>
+          <img src="screenshots/02_macos_home_dark_en.png" alt="macOS Control Center Home (Dark)">
+          <figcaption>macOS Control Center &mdash; Connected Home (Dark Mode)</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/12_android_home_dark_en.png" alt="Android Home Connected (Dark)">
+          <figcaption>Android Companion App &mdash; Connected Hub (Dark Mode)</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/03_macos_devices_light_en.png" alt="macOS Multi-Device Hierarchy">
+          <figcaption>macOS Multi-Device Hierarchy &amp; Per-Device Encryption Keys</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/13_android_transfer_light_en.png" alt="Android File Transfer">
+          <figcaption>Android File Transfer &amp; Target Device Selector</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/04_macos_transfer_light_en.png" alt="macOS Files and Drop Zone">
+          <figcaption>macOS Files, Drop Zone &amp; Finder Drive Integration</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/08_macos_receiver_dropzone_light_en.png" alt="macOS Drop Zone Window">
+          <figcaption>macOS Native Drop Zone Floating Receiver</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="acquisition">
+      <h2>Acquisition Handover Summary (AS-IS Sale)</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Included Upon Closing (Private Handover Package)</strong>: Clean transferable commercial source code (macOS Swift + bundled Python daemon, Android Direct &amp; Play Java 8, portable relay), build scripts, 20 automated test suites, CycloneDX SBOM &amp; provenance/clean-room audits, bilingual EULA/Privacy drafts, and Transfer Agreement draft.</li>
+          <li><strong>Repository Policy</strong>: This public GitHub repository hosts product documentation, screenshots, and binary-only evaluation releases. No proprietary source code or signing keys are published here.</li>
+          <li><strong>Disclosures</strong>: Pre-launch asset ($0 revenue, 0 users, 0 registered trademarks/patents). Mainland China distribution excluded. Seller retains a perpetual, non-commercial personal-use right solely for Seller&rsquo;s separate private personal edition (<code>samttuk</code>) with no commercial competition.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Copyright &copy; 2026 Samtuk. All Rights Reserved.</strong> &middot;
+      <a href="https://github.com/underjin950-hash/Samtuk-Public">GitHub Repository</a> &middot;
+      <a href="https://github.com/underjin950-hash/Samtuk-Public/releases/tag/v1.0.0-rc2">Test Releases (v1.0.0-rc2)</a>
+    </footer>
+  </main>
+</body>
+</html>
