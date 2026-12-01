@@ -12,7 +12,7 @@
 
 ## Real-Installation UI Screenshots (English · Light & Dark Mode)
 
-All screenshots below are captured directly from the latest installed **Apple Silicon macOS (`v1.0.0-rc2`)** and **Samsung Galaxy `SM-F971N` (Android 17, `v1.0.0-rc2`)** builds connected live over local Wi-Fi — zero mockups, zero fake accounts or dummy connection states.
+All screenshots below are captured directly from the latest installed **Apple Silicon macOS (`v1.0.0-rc3`)** and **Samsung Galaxy `SM-F971N` (Android 17, `v1.0.0-rc3`)** builds connected live over local Wi-Fi — zero mockups, zero fake accounts or dummy connection states.
 
 ### Apple Silicon macOS — Control Center (Light & Dark)
 

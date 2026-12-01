@@ -12,7 +12,7 @@
 
 ## 실제 설치본 UI 스크린샷 (영문 · 라이트/다크 모드 · Mac 수신기 UI 포함)
 
-아래 모든 스크린샷은 최신 패치가 적용된 **Apple Silicon macOS (`v1.0.0-rc2`)** 및 **Samsung Galaxy `SM-F971N` (Android 17, `v1.0.0-rc2`)** 실제 연결 환경에서 직접 촬영했습니다. 디자인 시안이나 가짜 데이터를 사용하지 않았습니다.
+아래 모든 스크린샷은 최신 패치가 적용된 **Apple Silicon macOS (`v1.0.0-rc3`)** 및 **Samsung Galaxy `SM-F971N` (Android 17, `v1.0.0-rc3`)** 실제 연결 환경에서 직접 촬영했습니다. 디자인 시안이나 가짜 데이터를 사용하지 않았습니다.
 
 ### Apple Silicon macOS — 제어 센터 (라이트 · 다크 모드)
 
